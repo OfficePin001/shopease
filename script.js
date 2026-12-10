@@ -664,7 +664,7 @@ async function loadUsers() {
 
     $("#users-list").innerHTML = renderPeopleTable(
       result.users || [],
-      ["firstName", "lastName", "email", "role"]
+      ["name", "email", "role"]
     );
 
   } catch (error) {
@@ -681,7 +681,7 @@ async function loadAdmins() {
 
     $("#admins-list").innerHTML = renderPeopleTable(
       result.admins || [],
-      ["name", "firstName", "lastName", "email"]
+      ["name", "email"]
     );
 
   } catch (error) {
