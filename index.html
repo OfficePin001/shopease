@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase — Storefront</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">S</span>
+      <span>ShopEase</span>
+    </a>
+
+    <nav>
+      <button class="nav-link active" data-view="store">Store</button>
+      <button class="nav-link" data-view="account">Account</button>
+      <button class="nav-link" data-view="admin">Admin</button>
+    </nav>
+
+    <div class="top-actions">
+      <span id="session-label" class="session-label">Guest</span>
+      <button id="logout-btn" class="btn btn-outline small hidden">Log out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="store-view" class="view">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">WELCOME TO SHOP EASE</p>
+          <h1>Find something<br /><span>worth keeping.</span></h1>
+          <p class="hero-copy">
+            Browse the products currently available in our store.
+          </p>
+          <a href="#catalog" class="btn btn-primary">Explore products</a>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-box">
+            <span>✦</span>
+            <small>GOOD FINDS</small>
+          </div>
+        </div>
+      </div>
+
+      <section id="catalog" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE COLLECTION</p>
+            <h2>Our products</h2>
+          </div>
+          <span id="product-count" class="muted">Loading products…</span>
+        </div>
+
+        <form id="search-form" class="search-row">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search products by name…"
+          />
+
+          <select id="sort-select" aria-label="Sort products">
+            <option value="newest">Newest first</option>
+            <option value="price">Price: low to high</option>
+          </select>
+
+          <button class="btn btn-dark" type="submit">Search</button>
+        </form>
+
+        <div id="products-grid" class="products-grid"></div>
+
+        <div id="products-empty" class="empty-state hidden">
+          No products found. Try another search.
+        </div>
+
+        <div class="center">
+          <button id="load-more" class="btn btn-outline hidden">
+            Load more
+          </button>
+        </div>
+      </section>
+    </section>
+    
+<!-- Costumers account -->
+    <section id="account-view" class="view hidden">
+      <div class="page-intro">
+        <p class="eyebrow">YOUR ACCOUNT</p>
+        <h1>Welcome in.</h1>
+        <p>Register as a customer or sign in to your existing account.</p>
+      </div>
+
+      <div class="auth-layout">
+        <form id="register-form" class="panel form-panel">
+            <hr/>
+          <h2>Create account</h2>
+
+          <label>
+            Name
+            <input name="name" minlength="2" required />
+          </label>
+          
+          <label>
+            Email address
+            <input name="email" type="email" required />
+          </label>
+
+          <label>
+            Password
+            <input name="password" type="password" required />
+          </label>
+
+          <button class="btn btn-primary full" type="submit">
+            Create account
+          </button>
+
+          <p class="form-message" id="register-message"></p>
+        </form>
+<!-- Customer's login -->
+        <form id="login-form" class="panel form-panel">
+            <hr/>
+          <h2>Sign in</h2>
+
+          <label>
+            Email address
+            <input name="email" type="email" required />
+          </label>
+
+          <label>
+            Password
+            <input name="password" type="password" required />
+          </label>
+
+          <button class="btn btn-dark full" type="submit">
+            Sign in
+          </button>
+
+          <p class="form-message" id="login-message"></p>
+        </form>
+      </div>
+    </section>
+
+<!-- Admin account -->
+    <section id="admin-view" class="view hidden">
+      <div class="page-intro">
+        <p class="eyebrow">STORE MANAGEMENT</p>
+        <h1>Admin area.</h1>
+        <p>Sign in with an admin account to manage the product catalogue.</p>
+      </div>
+
+<div id="admin-login-wrap" class="panel form-panel narrow">  
+        <hr />
+
+<form id="admin-register-form">
+  <h2>Create Admin Account</h2>
+
+  <label>
+    Name
+    <input name="name" minlength="2" required />
+  </label>
+
+  <label>
+    Email Address
+    <input name="email" type="email" required />
+  </label>
+
+  <label>
+    Password
+    <input name="password" type="password" required />
+  </label>
+
+  <button class="btn btn-primary full" type="submit">
+    Register Admin
+  </button>
+
+  <p id="admin-register-message" class="form-message"></p>
+</form>
+      </div>
+<br/>
+      <div id="admin-login-wrap" class="panel form-panel narrow">  
+          <hr/>
+        <form id="admin-login-form">
+          <h2>Admin sign in</h2>
+
+          <label>
+            Email address
+            <input name="email" type="email" required />
+          </label>
+
+          <label>
+            Password
+            <input name="password" type="password" required />
+          </label>
+
+          <button class="btn btn-dark full" type="submit">
+            Sign in as admin
+          </button>
+
+          <p id="admin-login-message" class="form-message"></p>
+        </form>
+      </div>
+
+      <div id="admin-dashboard" class="hidden">
+        <div class="admin-tabs">
+          <button class="tab-btn active" data-admin-tab="manage">
+            Products
+          </button>
+          <button class="tab-btn" data-admin-tab="users">
+            Customers
+          </button>
+          <button class="tab-btn" data-admin-tab="admins">
+            Admins
+          </button>
+        </div>
+
+        <div id="manage-panel" class="admin-panel">
+          <div class="admin-grid">
+            <form id="product-form" class="panel form-panel">
+              <h2 id="product-form-title">Add a product</h2>
+
+              <input type="hidden" name="productId" />
+
+              <label>
+                Product name
+                <input name="name" minlength="3" required />
+              </label>
+
+              <label>
+                Price
+                <input
+                  name="price"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  required
+                />
+              </label>
+
+              <label>
+                Category
+                <input name="category" required />
+              </label>
+
+              <label>
+                Description
+                <textarea name="description" rows="3"></textarea>
+              </label>
+
+              <label class="check-label">
+                <input name="inStock" type="checkbox" checked />
+                In stock
+              </label>
+
+              <button class="btn btn-primary full" type="submit">
+                Save product
+              </button>
+
+              <button
+                id="cancel-edit"
+                class="btn btn-outline full hidden"
+                type="button"
+              >
+                Cancel edit
+              </button>
+
+              <p id="product-form-message" class="form-message"></p>
+            </form>
+
+            <div class="panel data-panel">
+              <div class="panel-heading">
+                <h2>Catalogue</h2>
+                <button id="refresh-products" class="btn btn-outline small">
+                  Refresh
+                </button>
+              </div>
+
+              <div id="admin-products" class="admin-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="users-panel" class="admin-panel hidden panel data-panel">
+          <div class="panel-heading">
+            <h2>Registered customers</h2>
+            <button id="refresh-users" class="btn btn-outline small">
+              Refresh
+            </button>
+          </div>
+
+          <div id="users-list" class="table-wrap"></div>
+        </div>
+
+        <div id="admins-panel" class="admin-panel hidden panel data-panel">
+          <div class="panel-heading">
+            <h2>Registered admins</h2>
+            <button id="refresh-admins" class="btn btn-outline small">
+              Refresh
+            </button>
+          </div>
+
+          <div id="admins-list" class="table-wrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>ShopEase</span>
+    <span>Simple shopping, made easier.</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
